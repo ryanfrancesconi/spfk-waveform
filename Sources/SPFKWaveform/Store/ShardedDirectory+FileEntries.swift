@@ -2,6 +2,7 @@
 
 import Foundation
 import SPFKBase
+import SPFKFileSystem
 import SPFKUtils
 
 extension ShardedDirectory {
