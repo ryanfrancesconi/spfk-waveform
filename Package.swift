@@ -16,7 +16,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/ryanfrancesconi/spfk-audio-base", from: "1.10.1"),
         .package(url: "https://github.com/ryanfrancesconi/spfk-base", from: "1.6.0"),
-        .package(url: "https://github.com/ryanfrancesconi/spfk-filesystem", from: "1.12.1"),
+        .package(url: "https://github.com/ryanfrancesconi/spfk-filesystem", from: "1.16.0"),
         .package(url: "https://github.com/ryanfrancesconi/spfk-testing", from: "1.1.0"),
         .package(url: "https://github.com/ryanfrancesconi/spfk-utils", from: "1.14.0"),
     ],
