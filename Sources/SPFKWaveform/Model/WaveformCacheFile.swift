@@ -1,6 +1,7 @@
 // Copyright Ryan Francesconi. All Rights Reserved. Revision History at https://github.com/ryanfrancesconi/spfk-waveform
 
 import Foundation
+import SPFKAudioBase
 import SPFKBase
 
 /// Binary file format wrapper for waveform cache entries (`.wfcache`).

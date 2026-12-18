@@ -3,6 +3,7 @@
 import AVFAudio
 import AVFoundation
 import Accelerate
+import SPFKAudioBase
 import SPFKBase
 
 // MARK: - Scanning

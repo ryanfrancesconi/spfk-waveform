@@ -1,6 +1,7 @@
 // Copyright Ryan Francesconi. All Rights Reserved.
 
 import Foundation
+import SPFKAudioBase
 import SPFKWaveform
 import SPFKBase
 import SPFKTesting

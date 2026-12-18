@@ -2,6 +2,7 @@
 
 import Accelerate
 import Foundation
+import SPFKAudioBase
 import SPFKBase
 
 /// Data needed for drawing waveforms
