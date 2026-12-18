@@ -1,6 +1,7 @@
 import AVFoundation
 import os.signpost
 import SPFKBase
+import SPFKBaseTesting
 import SPFKTesting
 import Testing
 

@@ -36,6 +36,7 @@ let package = Package(
                 .targetItem(name: "SPFKWaveform", condition: nil),
                 .product(name: "SPFKAudioBase", package: "spfk-audio-base"),
                 .product(name: "SPFKTesting", package: "spfk-testing"),
+                .product(name: "SPFKBaseTesting", package: "spfk-base"),
             ]
         ),
     ]

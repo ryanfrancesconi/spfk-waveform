@@ -2,6 +2,7 @@
 
 import Foundation
 import SPFKAudioBase
+import SPFKBaseTesting
 import SPFKWaveform
 import SPFKBase
 import SPFKTesting
