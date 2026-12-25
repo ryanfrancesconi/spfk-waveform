@@ -136,7 +136,7 @@ extension ReversedAudioStore {
 
     /// Removes every entry for `url`, across all of its tracks.
     public func deleteIfPresent(url: URL) {
-        for key in entryKeys(forFileKey: url.sha256) {
+        for key in entryKeys(forFileKey: url.cacheKey) {
             deleteFiles(for: key)
         }
     }
@@ -183,9 +183,9 @@ extension ReversedAudioStore {
     /// Moves every entry for `oldURL` to `newURL`, re-stamped from `newURL`. **Only for a file
     /// verified to hold the same audio.** Entries already under `newURL` win.
     public func rekey(from oldURL: URL, to newURL: URL) throws {
-        let oldKeys = entryKeys(forFileKey: oldURL.sha256)
+        let oldKeys = entryKeys(forFileKey: oldURL.cacheKey)
 
-        guard oldKeys.isNotEmpty, oldURL.sha256 != newURL.sha256 else { return }
+        guard oldKeys.isNotEmpty, oldURL.cacheKey != newURL.cacheKey else { return }
 
         defer {
             for key in oldKeys {
@@ -193,16 +193,16 @@ extension ReversedAudioStore {
             }
         }
 
-        guard entryKeys(forFileKey: newURL.sha256).isEmpty else { return }
+        guard entryKeys(forFileKey: newURL.cacheKey).isEmpty else { return }
 
-        let oldFileKey = oldURL.sha256
+        let oldFileKey = oldURL.cacheKey
 
         for key in oldKeys {
             guard var sidecar = try? readSidecar(for: key),
                   FileManager.default.fileExists(atPath: audioURL(for: key).path)
             else { continue }
 
-            let newKey = newURL.sha256 + key.dropFirst(oldFileKey.count)
+            let newKey = newURL.cacheKey + key.dropFirst(oldFileKey.count)
             try shardedDirectory.ensureShardDirectory(for: newKey)
             try FileManager.default.moveItem(at: audioURL(for: key), to: audioURL(for: newKey))
 

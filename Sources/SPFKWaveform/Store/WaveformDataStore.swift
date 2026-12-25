@@ -101,7 +101,7 @@ extension WaveformDataStore {
     /// Per-file rather than per-track because every caller means "this file's waveform is gone" -
     /// the file was deleted, or its contents changed under us.
     public func delete(url: URL) throws {
-        let keys = entryKeys(forFileKey: url.sha256)
+        let keys = entryKeys(forFileKey: url.cacheKey)
 
         guard keys.isEmpty == false else {
             throw NSError(description: "No waveform data for \(url)")
@@ -114,7 +114,7 @@ extension WaveformDataStore {
 
     /// ``delete(url:)`` for a caller that does not know whether anything is cached.
     public func deleteIfPresent(url: URL) {
-        for key in entryKeys(forFileKey: url.sha256) {
+        for key in entryKeys(forFileKey: url.cacheKey) {
             deleteFiles(for: key)
         }
     }
@@ -144,7 +144,7 @@ extension WaveformDataStore {
     /// - Returns: the number of orphaned records removed
     @discardableResult
     public func prune(activeURLs: Set<URL>) throws -> Int {
-        try prune(activeKeys: Set(activeURLs.map(\.sha256)))
+        try prune(activeKeys: Set(activeURLs.map(\.cacheKey)))
     }
 
     /// Removes cached waveform records whose file is not in `activeKeys`.
@@ -202,9 +202,9 @@ extension WaveformDataStore {
     /// file verified to hold the same audio** - the restamp is what asserts it. When `newURL`
     /// already has entries they win, and `oldURL`'s are deleted.
     public func rekey(from oldURL: URL, to newURL: URL) throws {
-        let oldKeys = entryKeys(forFileKey: oldURL.sha256)
+        let oldKeys = entryKeys(forFileKey: oldURL.cacheKey)
 
-        guard oldKeys.isNotEmpty, oldURL.sha256 != newURL.sha256 else { return }
+        guard oldKeys.isNotEmpty, oldURL.cacheKey != newURL.cacheKey else { return }
 
         defer {
             for key in oldKeys {
@@ -212,7 +212,7 @@ extension WaveformDataStore {
             }
         }
 
-        guard entryKeys(forFileKey: newURL.sha256).isEmpty else { return }
+        guard entryKeys(forFileKey: newURL.cacheKey).isEmpty else { return }
 
         for key in oldKeys {
             // Unreadable is a miss, as in `fetchIfFresh`: the entry goes and the file is re-scanned.

@@ -121,7 +121,7 @@ final class ReversedAudioStoreTests: BinTestCase {
         #expect(await store.prune(activeKeys: []) == 0)
         #expect(await store.count() == 3)
 
-        #expect(await store.prune(activeKeys: [kept.sha256]) == 1)
+        #expect(await store.prune(activeKeys: [kept.cacheKey]) == 1)
         #expect(await store.fetchIfFresh(key: ReversedAudioKey(url: kept, audioTrackID: 5))?.frameCount == 2)
         #expect(await store.fetchIfFresh(key: ReversedAudioKey(url: kept))?.frameCount == 1)
     }
@@ -145,7 +145,7 @@ final class ReversedAudioStoreTests: BinTestCase {
         let inFlight = try makeBuild(store)
 
         #expect(await store.count() == 1)
-        #expect(await store.prune(activeKeys: [source.sha256]) == 0)
+        #expect(await store.prune(activeKeys: [source.cacheKey]) == 0)
         #expect(FileManager.default.fileExists(atPath: inFlight.path))
     }
 

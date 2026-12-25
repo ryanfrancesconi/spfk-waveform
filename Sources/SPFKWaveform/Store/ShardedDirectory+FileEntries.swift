@@ -11,7 +11,7 @@ extension ShardedDirectory {
     /// A file's entries are keyed by its hash alone or by its hash, `-`, and a per-track suffix,
     /// so all of them share the hash's shard.
     func entryKeys(suffix: String, forFilesAt urls: Set<URL>) -> [(key: String, url: URL)] {
-        let urlsByFileKey = Dictionary(urls.map { ($0.sha256, $0) }, uniquingKeysWith: { first, _ in first })
+        let urlsByFileKey = Dictionary(urls.map { ($0.cacheKey, $0) }, uniquingKeysWith: { first, _ in first })
         let fileKeysByShard = Dictionary(grouping: urlsByFileKey.keys) { $0.prefix(2) }
 
         var result: [(key: String, url: URL)] = []

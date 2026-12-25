@@ -65,7 +65,7 @@ final class WaveformBinaryStorageTests: BinTestCase {
         let store = try WaveformDataStore(inDirectory: bin)
 
         let url = URL(string: "file:///fake/corrupt_test.wav")!
-        let key = url.sha256
+        let key = url.cacheKey
         let shard = String(key.prefix(2))
 
         try await store.insert(dto: WaveformDataItem(
@@ -101,7 +101,7 @@ final class WaveformBinaryStorageTests: BinTestCase {
         let store = try WaveformDataStore(inDirectory: bin)
 
         let url = URL(string: "file:///fake/delete_test.wav")!
-        let key = url.sha256
+        let key = url.cacheKey
         let shard = String(key.prefix(2))
 
         try await store.insert(dto: WaveformDataItem(

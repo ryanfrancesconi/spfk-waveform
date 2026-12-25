@@ -60,7 +60,7 @@ final class WaveformPerTrackCacheTests: BinTestCase {
 
         try await store.insert(dto: item(audioTrackID: nil, value: 0.5))
 
-        #expect(WaveformCacheKey(url: url).storageKey == url.sha256)
+        #expect(WaveformCacheKey(url: url).storageKey == url.cacheKey)
         #expect(try await store.fetchIfFresh(key: WaveformCacheKey(url: url)) != nil)
     }
 

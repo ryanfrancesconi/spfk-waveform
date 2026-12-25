@@ -28,7 +28,7 @@ public struct WaveformCacheKey: Hashable, Sendable {
     /// Every key for this file, whatever track it names. What pruning matches on: a file that is
     /// still in a playlist keeps all of its tracks' waveforms, and a file that is gone loses all of
     /// them.
-    public var fileKey: String { url.sha256 }
+    public var fileKey: String { url.cacheKey }
 
     /// The cache entry's name on disk.
     ///
